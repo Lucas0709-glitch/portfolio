@@ -1,0 +1,478 @@
+/* ==========================================================
+   PORTFÓLIO · Lucas · style.css
+   Parte 1: base, cabeçalho, início e serviços
+   ========================================================== */
+
+/* ---------- 1. Variáveis ---------- */
+:root {
+  --fundo: #ffffff;
+  --fundo-alt: #f3f7f7;
+  --texto: #1c2a2c;
+  --texto-suave: #55666a;
+  --destaque: #0f6b73;
+  --destaque-escuro: #0b525a;
+  --borda: #dbe4e5;
+
+  --fonte: "Inter", sans-serif;
+  --raio: 12px;
+  --largura-max: 1040px;
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- 3. Base ---------- */
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: var(--texto);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+section {
+  padding-block: 5rem;
+}
+
+.section__sub {
+  color: var(--texto-suave);
+  margin-bottom: 2.5rem;
+  max-width: 60ch;
+}
+
+.eyebrow {
+  color: var(--destaque);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ---------- 4. Botões ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--raio);
+  border: 2px solid var(--destaque);
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--destaque);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--destaque-escuro);
+  border-color: var(--destaque-escuro);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--destaque);
+}
+
+.btn--outline:hover {
+  background: var(--destaque);
+  color: #fff;
+}
+
+/* ---------- 5. Cabeçalho ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--borda);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--destaque);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav a:not(.btn) {
+  font-weight: 500;
+  color: var(--texto);
+  transition: color 0.2s;
+}
+
+.nav a:not(.btn):hover {
+  color: var(--destaque);
+}
+
+.nav .btn {
+  padding: 0.55rem 1.2rem;
+}
+
+/* ---------- 6. Início ---------- */
+.hero {
+  padding-block: 6rem 5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  max-width: 18ch;
+  margin-bottom: 1.25rem;
+}
+
+.hero__sub {
+  max-width: 55ch;
+  font-size: 1.15rem;
+  color: var(--texto-suave);
+  margin-bottom: 2rem;
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero__local {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- 7. Serviços ---------- */
+.servicos {
+  background: var(--fundo-alt);
+}
+
+.servicos__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  padding: 1.75rem;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--destaque);
+  border-radius: var(--raio);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 107, 115, 0.12);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================
+   Parte 2: trabalhos, como funciona, sobre, contato e rodapé
+   ========================================================== */
+
+/* ---------- Trabalhos ---------- */
+.trabalhos__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.projeto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.projeto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 107, 115, 0.12);
+}
+
+.projeto__tipo {
+  align-self: flex-start;
+  padding: 0.2rem 0.75rem;
+  background: var(--fundo-alt);
+  color: var(--destaque);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.projeto > p:not(.projeto__tipo) {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.projeto__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.projeto__tags li {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.projeto__links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto;            /* empurra os links pro fim do card */
+  padding-top: 0.5rem;
+}
+
+.projeto__links a {
+  font-weight: 600;
+  color: var(--destaque);
+}
+
+.projeto__links a::after {
+  content: " →";
+}
+
+.projeto__links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Como funciona ---------- */
+.processo {
+  background: var(--fundo-alt);
+}
+
+.processo__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  counter-reset: passo;        /* começa a contar do zero */
+}
+
+.processo__lista li {
+  counter-increment: passo;    /* +1 a cada item */
+}
+
+.processo__lista li::before {
+  content: counter(passo);     /* mostra o número */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--destaque);
+  color: #fff;
+  font-weight: 700;
+}
+
+.processo__lista h3 {
+  margin-bottom: 0.4rem;
+}
+
+.processo__lista p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* ---------- Sobre ---------- */
+.sobre__texto {
+  max-width: 65ch;
+}
+
+.sobre__texto p {
+  margin-bottom: 1rem;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+}
+
+.sobre__texto a {
+  color: var(--destaque);
+  font-weight: 600;
+}
+
+.sobre__texto a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Contato ---------- */
+.contato {
+  background: var(--destaque);
+  color: #fff;
+  text-align: center;
+}
+
+.contato h2 {
+  color: #fff;
+}
+
+.contato .section__sub {
+  margin-inline: auto;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.contato .btn {
+  background: #fff;
+  border-color: #fff;
+  color: var(--destaque);
+}
+
+.contato .btn:hover {
+  background: var(--fundo-alt);
+  border-color: var(--fundo-alt);
+}
+
+.contato__email {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- Rodapé ---------- */
+.footer {
+  padding-block: 2rem;
+  text-align: center;
+  border-top: 1px solid var(--borda);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.footer__creditos {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================
+   Parte 3: responsivo e acessibilidade
+   ========================================================== */
+
+/* ---------- Telas médias: até 860px ---------- */
+@media (max-width: 860px) {
+  .nav {
+    gap: 1.1rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- Celular: até 700px ---------- */
+@media (max-width: 700px) {
+  section {
+    padding-block: 3.5rem;
+  }
+
+  .hero {
+    padding-block: 3.5rem 3rem;
+  }
+
+  /* no celular, o menu mostra só o botão "Pedir orçamento" */
+  .nav a:not(.btn) {
+    display: none;
+  }
+
+  /* botões do início ocupam a largura toda */
+  .hero__buttons .btn {
+    flex: 1 1 100%;
+  }
+
+  .projeto__links {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- Quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .card,
+  .projeto {
+    transition: none;
+  }
+
+  .btn:hover,
+  .card:hover,
+  .projeto:hover {
+    transform: none;
+  }
+}

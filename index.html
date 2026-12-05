@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucas · Desenvolvedor web em São Paulo</title>
+  <meta name="description" content="Desenvolvedor web em São Paulo. Crio landing pages rápidas e responsivas para pequenos negócios. Peça seu orçamento.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#inicio">Lucas</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#sobre">Sobre</a>
+        <a class="btn btn--primary" href="#contato">Pedir orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero container" id="inicio">
+      <p class="eyebrow">Desenvolvedor web · São Paulo, SP</p>
+      <h1>Sites rápidos e claros para pequenos negócios.</h1>
+      <p class="hero__sub">
+        Crio landing pages que apresentam o seu negócio, funcionam bem no
+        celular e levam o cliente até o seu WhatsApp.
+      </p>
+      <div class="hero__buttons">
+        <a class="btn btn--primary" href="#contato">Pedir orçamento</a>
+        <a class="btn btn--outline" href="#trabalhos">Ver trabalhos</a>
+      </div>
+      <p class="hero__local">
+        Atendo a capital de São Paulo e região, e também trabalho online.
+      </p>
+    </section>
+
+    <section class="servicos" id="servicos">
+      <div class="container">
+        <h2>O que eu faço</h2>
+        <p class="section__sub">Três formas de colocar o seu negócio na frente de quem procura.</p>
+
+        <div class="servicos__lista">
+          <article class="card">
+            <h3>Landing page</h3>
+            <p>Uma página só, direta, com serviços, preços, fotos e botão de contato.</p>
+          </article>
+
+          <article class="card">
+            <h3>Presença no Google</h3>
+            <p>Configuração do perfil do negócio no Google, para aparecer em buscas e no mapa.</p>
+          </article>
+
+          <article class="card">
+            <h3>Cardápio digital e link na bio</h3>
+            <p>Uma página simples para colocar no Instagram, com tudo que o cliente precisa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trabalhos container" id="trabalhos">
+      <h2>Trabalhos</h2>
+      <p class="section__sub">
+        Projetos que mostram como eu trabalho. Os dois primeiros são exemplos
+        criados para portfólio.
+      </p>
+
+      <div class="trabalhos__lista">
+
+        <article class="projeto">
+          <p class="projeto__tipo">Projeto de exemplo</p>
+          <h3>Landing page de nutricionista</h3>
+          <p>Página de apresentação com serviços, sobre e contato, feita para ser clara e rápida no celular.</p>
+          <ul class="projeto__tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Flexbox</li>
+          </ul>
+          <div class="projeto__links">
+            <a href="https://camila-rocha-nutri.netlify.app/" target="_blank" rel="noopener">Ver site</a>
+            <a href="https://github.com/Lucas0709-glitch/landing-page-nutricionista" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </article>
+
+        <article class="projeto">
+          <p class="projeto__tipo">Projeto de exemplo</p>
+          <h3>Landing page de barbearia</h3>
+          <p>Site responsivo com menu mobile, serviços e preços, galeria, depoimentos e mapa incorporado.</p>
+          <ul class="projeto__tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="projeto__links">
+            <a href="https://navalha-de-ouro-dem.netlify.app/" target="_blank" rel="noopener">Ver site</a>
+            <a href="https://github.com/Lucas0709-glitch/landing-page-barbearia" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </article>
+
+        <article class="projeto">
+          <p class="projeto__tipo">Projeto pessoal</p>
+          <h3>Onde Parei</h3>
+          <p>Aplicativo web para registrar leituras: obra, volume e página. Os dados ficam salvos no navegador.</p>
+          <ul class="projeto__tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="projeto__links">
+            <a href="https://github.com/Lucas0709-glitch/onde-parei" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </article>
+
+        <article class="projeto">
+          <p class="projeto__tipo">Projeto pessoal</p>
+          <h3>API de e-commerce</h3>
+          <p>Back-end de loja virtual com cadastro de produtos e pedidos, banco de dados e documentação automática.</p>
+          <ul class="projeto__tags">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>SQLAlchemy</li>
+          </ul>
+          <div class="projeto__links">
+            <a href="https://github.com/Lucas0709-glitch/Projeto-ecommerce_api" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="processo" id="processo">
+      <div class="container">
+        <h2>Como funciona</h2>
+        <p class="section__sub">Do primeiro contato à entrega, em quatro passos.</p>
+
+        <ol class="processo__lista">
+          <li>
+            <h3>Conversa</h3>
+            <p>Você me conta o que precisa, por mensagem. Sem reunião obrigatória.</p>
+          </li>
+          <li>
+            <h3>Proposta</h3>
+            <p>Preço fechado antes de começar, com 50% de sinal.</p>
+          </li>
+          <li>
+            <h3>Desenvolvimento e entrega</h3>
+            <p>Você acompanha o andamento e recebe o site pronto e no ar.</p>
+          </li>
+          <li>
+            <h3>Ajustes</h3>
+            <p>Até 2 rodadas de ajustes inclusas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sobre container" id="sobre">
+      <h2>Sobre mim</h2>
+      <div class="sobre__texto">
+        <p>
+          Sou o Lucas, desenvolvedor web em São Paulo. Estudo Análise e
+          Desenvolvimento de Sistemas no Senac (conclusão prevista em 2027) e
+          transformo o que aprendo em projetos reais, que estão no meu GitHub.
+        </p>
+        <p>
+          Gosto de páginas simples, bem feitas e fáceis de usar, que ajudem o
+          negócio a ser encontrado e a receber contatos.
+        </p>
+        <p>
+          <a href="https://github.com/Lucas0709-glitch" target="_blank" rel="noopener">Ver meu GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="contato" id="contato">
+      <div class="container">
+        <h2>Vamos conversar?</h2>
+        <p class="section__sub">
+          Pronto para falar do seu projeto? Mande uma mensagem e eu respondo
+          com uma proposta.
+        </p>
+        <a class="btn btn--primary" href="mailto:lucas.oliveira902@yahoo.com?subject=Or%C3%A7amento%20de%20site">Pedir orçamento por e-mail</a>
+        <p class="contato__email">lucas.oliveira902@yahoo.com</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Lucas · Desenvolvedor web · São Paulo, SP</p>
+      <p class="footer__creditos">
+        Atendo a capital de São Paulo e região, e também trabalho online.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
