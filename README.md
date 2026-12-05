@@ -4,7 +4,7 @@ Minha página de apresentação como desenvolvedor web: serviços, trabalhos,
 como funciona e contato. Feita para ser simples, rápida e fácil de ler,
 principalmente no celular.
 
-🔗 **Ver ao vivo:** _(link entra aqui depois do Netlify)_
+🔗 **Ver ao vivo:** _[(link entra aqui depois do Netlify)](https://lucas-dev-web.netlify.app/)_
 
 ## 📱 Prints
 
