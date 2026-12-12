@@ -407,6 +407,12 @@ section {
   color: rgba(255, 255, 255, 0.88);
 }
 
+.contato__email a,
+.contato__redes a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* ---------- Rodapé ---------- */
 .footer {
   padding-block: 2rem;
