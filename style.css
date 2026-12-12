@@ -408,9 +408,16 @@ section {
 }
 
 .contato__email a,
-.contato__redes a {
-  color: inherit;
-  text-decoration: underline;
+.contato__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center; /* tire se a seção for alinhada à esquerda */
+}
+
+.contato__botoes .btn {
+  flex: 1 1 200px;
+  text-align: center;
 }
 
 /* ---------- Rodapé ---------- */
