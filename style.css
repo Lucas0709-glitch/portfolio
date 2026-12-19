@@ -1,20 +1,22 @@
 /* ==========================================================
-   PORTFÓLIO · Lucas · style.css
+   PORTFÓLIO · Lucas · style.css  (visual novo: escuro + teal)
    Parte 1: base, cabeçalho, início e serviços
    ========================================================== */
 
 /* ---------- 1. Variáveis ---------- */
 :root {
-  --fundo: #ffffff;
-  --fundo-alt: #f3f7f7;
-  --texto: #1c2a2c;
-  --texto-suave: #55666a;
-  --destaque: #0f6b73;
-  --destaque-escuro: #0b525a;
-  --borda: #dbe4e5;
+  --fundo: #030a0b;
+  --fundo-alt: #061a1c;
+  --superficie: #0a2326;
+  --texto: #f1f5f5;
+  --texto-suave: #9fb7b8;
+  --destaque: #00cfc8;
+  --destaque-escuro: #0f6b73;
+  --borda: #14484d;
+  --sobre-destaque: #031314;   /* texto sobre fundo teal */
 
-  --fonte: "Inter", sans-serif;
-  --raio: 12px;
+  --fonte: "Montserrat", system-ui, sans-serif;
+  --raio: 14px;
   --largura-max: 1040px;
 }
 
@@ -49,7 +51,11 @@ a {
 
 /* ---------- 3. Base ---------- */
 body {
-  background: var(--fundo);
+  background:
+    radial-gradient(900px 600px at 90% -5%, #0b3b40 0%, transparent 60%),
+    radial-gradient(800px 800px at -10% 40%, #06282c 0%, transparent 55%),
+    var(--fundo);
+  background-attachment: fixed;
   color: var(--texto);
   font-family: var(--fonte);
   font-size: 1rem;
@@ -61,15 +67,18 @@ h2,
 h3 {
   line-height: 1.2;
   color: var(--texto);
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 h2 {
-  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
   margin-bottom: 0.5rem;
 }
 
 h3 {
   font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .container {
@@ -92,21 +101,28 @@ section {
 .eyebrow {
   color: var(--destaque);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 1rem;
+}
+
+/* foco visível (teclado) */
+a:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ---------- 4. Botões ---------- */
 .btn {
   display: inline-block;
   padding: 0.8rem 1.6rem;
-  border-radius: var(--raio);
+  border-radius: 999px;
   border: 2px solid var(--destaque);
-  font-weight: 600;
+  font-weight: 700;
   text-align: center;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .btn:hover {
@@ -114,13 +130,13 @@ section {
 }
 
 .btn--primary {
-  background: var(--destaque);
-  color: #fff;
+  background: linear-gradient(90deg, var(--destaque), var(--destaque-escuro));
+  border-color: transparent;
+  color: var(--sobre-destaque);
 }
 
 .btn--primary:hover {
-  background: var(--destaque-escuro);
-  border-color: var(--destaque-escuro);
+  box-shadow: 0 8px 24px rgba(0, 207, 200, 0.28);
 }
 
 .btn--outline {
@@ -130,7 +146,7 @@ section {
 
 .btn--outline:hover {
   background: var(--destaque);
-  color: #fff;
+  color: var(--sobre-destaque);
 }
 
 /* ---------- 5. Cabeçalho ---------- */
@@ -138,7 +154,9 @@ section {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(3, 10, 11, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--borda);
 }
 
@@ -149,10 +167,10 @@ section {
   min-height: 68px;
 }
 
-.logo img { 
-  height: 48px; 
-  width: auto; 
-  display: block; 
+.logo img {
+  height: 44px;
+  width: auto;
+  display: block;
 }
 
 .nav {
@@ -163,7 +181,7 @@ section {
 
 .nav a:not(.btn) {
   font-weight: 500;
-  color: var(--texto);
+  color: var(--texto-suave);
   transition: color 0.2s;
 }
 
@@ -181,7 +199,7 @@ section {
 }
 
 .hero h1 {
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
   max-width: 18ch;
   margin-bottom: 1.25rem;
 }
@@ -208,6 +226,7 @@ section {
 /* ---------- 7. Serviços ---------- */
 .servicos {
   background: var(--fundo-alt);
+  border-block: 1px solid var(--borda);
 }
 
 .servicos__lista {
@@ -218,7 +237,7 @@ section {
 
 .card {
   padding: 1.75rem;
-  background: var(--fundo);
+  background: var(--superficie);
   border: 1px solid var(--borda);
   border-top: 4px solid var(--destaque);
   border-radius: var(--raio);
@@ -227,7 +246,7 @@ section {
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(15, 107, 115, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 207, 200, 0.12);
 }
 
 .card h3 {
@@ -255,24 +274,34 @@ section {
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.75rem;
-  background: var(--fundo);
+  background: var(--superficie);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
 .projeto:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(15, 107, 115, 0.12);
+  border-color: var(--destaque-escuro);
+  box-shadow: 0 12px 28px rgba(0, 207, 200, 0.12);
+}
+
+/* imagem do projeto */
+.projeto img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
 }
 
 .projeto__tipo {
   align-self: flex-start;
   padding: 0.2rem 0.75rem;
-  background: var(--fundo-alt);
+  background: rgba(0, 207, 200, 0.12);
   color: var(--destaque);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 999px;
 }
 
@@ -303,7 +332,7 @@ section {
 }
 
 .projeto__links a {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--destaque);
 }
 
@@ -318,6 +347,7 @@ section {
 /* ---------- Como funciona ---------- */
 .processo {
   background: var(--fundo-alt);
+  border-block: 1px solid var(--borda);
 }
 
 .processo__lista {
@@ -336,13 +366,13 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   margin-bottom: 1rem;
   border-radius: 50%;
-  background: var(--destaque);
+  background: var(--destaque-escuro);
   color: #fff;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .processo__lista h3 {
@@ -367,7 +397,7 @@ section {
 
 .sobre__texto a {
   color: var(--destaque);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .sobre__texto a:hover {
@@ -376,7 +406,8 @@ section {
 
 /* ---------- Contato ---------- */
 .contato {
-  background: var(--destaque);
+  background: linear-gradient(135deg, var(--destaque-escuro), #062f33);
+  border-top: 1px solid var(--borda);
   color: #fff;
   text-align: center;
 }
@@ -391,14 +422,14 @@ section {
 }
 
 .contato .btn {
-  background: #fff;
-  border-color: #fff;
-  color: var(--destaque);
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--sobre-destaque);
 }
 
 .contato .btn:hover {
-  background: var(--fundo-alt);
-  border-color: var(--fundo-alt);
+  background: var(--destaque);
+  border-color: var(--destaque);
 }
 
 .contato__email {
@@ -407,12 +438,11 @@ section {
   color: rgba(255, 255, 255, 0.88);
 }
 
-.contato__email a,
 .contato__botoes {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  justify-content: center; /* tire se a seção for alinhada à esquerda */
+  justify-content: center;
 }
 
 .contato__botoes .btn {
@@ -459,6 +489,21 @@ section {
   /* no celular, o menu mostra só o botão "Pedir orçamento" */
   .nav a:not(.btn) {
     display: none;
+  }
+
+  .logo {
+    flex: none;
+  }
+
+  .logo img {
+    height: 34px;
+  }
+
+  /* botão do topo menor, para não cobrir o logo */
+  .nav .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 
   /* botões do início ocupam a largura toda */
